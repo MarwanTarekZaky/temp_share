@@ -1,0 +1,13 @@
+{
+  "total_runs": 250,
+  "success_true": 249,
+  "success_false": 1,
+  "errors": 0,
+  "success_rate_%": 99.6,
+  "score_ge_0_9_count": 27,
+  "score_ge_0_9_%": 10.84,
+  "score_ge_0_7_count": 115,
+  "score_ge_0_7_%": 46.18,
+  "score_avg": 0.4133,
+  "score_max": 0.9
+}

@@ -1,0 +1,64 @@
+Q1) Explain how you improve the score or lower it, mention the parameters.
+reCAPTCHA v3 is a risk scoring system. The score is not something you “turn up” directly; it’s the result of multiple signals Google uses to estimate whether the interaction looks legitimate or suspicious.
+What typically drives a higher score (legitimate / integration view)
+From an integration and testing perspective, higher scores are usually associated with traffic that looks consistent, expected, and user-driven, for example:
+Stable session behavior: Preserving cookies/session state and following a normal flow (open page → read → interact → submit), instead of repetitive instant submits.
+Reasonable timing and rate: Spacing requests and avoiding bursty patterns that resemble automated load.
+Consistent action usage: Using meaningful action names (e.g., submit, login) and validating that the action returned by verification matches what the server expects.
+Correct domain/hostname: Ensuring the token is generated for the correct hostname and verified on the expected backend.
+Clean operational setup for testing: Testing in a controlled environment with predictable network conditions and avoiding “noise” (e.g., frequent context resets or sudden spikes).
+What typically drives a lower score (legitimate view)
+Low scores are common when behavior looks abnormal or high-risk, such as:
+Repetitive, high-frequency submits from the same environment in a short time window.
+Inconsistent sessions (new session every few seconds, no continuity).
+Mismatch between frontend action and backend checks, or unexpected hostnames.
+Noisy / low-reputation network conditions, which can happen when traffic resembles abuse patterns (even if the intent is only testing).
+Parameters to mention (integrator-controlled)
+These are practical parameters/processes you can control as an integrator:
+action (frontend label) + server-side validation against the verification response.
+Threshold (decision boundary): e.g., allow above X, step-up verification in the middle band, block below Y.
+Rate limiting / retry policy: Controls how “bursty” traffic becomes.
+Session & cookie strategy: Whether you keep continuity or constantly reset the client context.
+Hostname enforcement: Verifying the response hostname matches the expected domain.
+In practice: when scores are low during test runs, the engineering approach is to treat it as a signal-quality issue: log verification responses, correlate them with rate/session patterns, and tune thresholds/step-up logic—rather than trying to “hack” the score.
+
+
+Q2) Research reCAPTCHA v3 and answer the following.
+A) What are the different types of reCAPTCHA v3, if any?
+In real-world usage, there are two main offerings:
+reCAPTCHA v3 (standard/public): Score-based risk signal commonly used by websites.
+reCAPTCHA Enterprise: Enterprise-grade version with expanded controls, reporting, and risk tooling.
+You’ll also commonly see two integration styles for v3:
+Automatic execution: Runs on page load or around form submission.
+Explicit execution: You call grecaptcha.execute() at a chosen point (usually on submit).
+  a) Differences + Parameter–Issue–Solution notes
+     1) reCAPTCHA v3 (standard)
+Typical issues
+Scores fluctuate heavily in testing environments.
+Incorrect action handling (client uses one label, server expects another).
+Hostname mismatch.
+Parameters / what to check
+action (client) and action (returned on verification)
+Hostname returned on verification
+Your threshold choice and how you handle borderline scores (step-up)
+Practical solutions (integration-side)
+Enforce action and hostname checks on the server.
+Log verification payloads and build basic monitoring (score distribution, error rate, time trends).
+Apply risk-based handling: accept high scores, require additional verification in mid-band, block obvious abuse.
+     2) reCAPTCHA Enterprise
+Typical issues
+More configuration overhead (policies, keys, environments).
+Requires operational monitoring and cost/usage awareness.
+Parameters / what to check
+Key/project configuration and environment separation (dev vs prod)
+Policy thresholds and rule tuning
+Observability/analytics setup
+Practical solutions
+Start with conservative policies and monitor false positives.
+Roll out in stages and adjust thresholds using analytics.
+  B) What are the two ways to inject tokens?
+In normal implementations, the token is generated client-side and delivered to the server in one of two common ways:
+Form field (hidden input/textarea)
+The token is placed into a hidden field (often named g-recaptcha-response) and submitted with the form.
+Programmatic submit (AJAX / Fetch / API request)
+The client calls grecaptcha.execute() to obtain the token, then sends it to the backend via an API request (in the request body or headers), where the server verifies it.

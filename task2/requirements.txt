@@ -1,0 +1,4 @@
+echo fastapi > requirements.txt
+echo uvicorn[standard] >> requirements.txt
+echo playwright >> requirements.txt
+echo playwright-stealth >> requirements.txt

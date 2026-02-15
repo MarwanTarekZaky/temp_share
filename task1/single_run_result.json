@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-02-13 21:33:47",
+  "url": "https://cd.captchaaiplus.com/recaptcha-v3-2.php",
+  "extracted": {
+    "pass": true,
+    "human_score": null,
+    "received_action": "submit",
+    "success": true,
+    "score": 0.7,
+    "action": "submit",
+    "hostname": "cd.captchaaiplus.com",
+    "challenge_ts": "2026-02-13T19:33:37Z"
+  },
+  "raw_pre_text": "{\n  \"pass\": true,\n  \"min_score\": 0.1,\n  \"received_action\": \"submit\",\n  \"google_response\": {\n    \"success\": true,\n    \"challenge_ts\": \"2026-02-13T19:33:37Z\",\n    \"hostname\": \"cd.captchaaiplus.com\",\n    \"score\": 0.7,\n    \"action\": \"submit\"\n  },\n  \"notes\": [],\n  \"debug\": {\n    \"hostname\": \"cd.captchaaiplus.com\",\n    \"server_time\": \"2026-02-13T19:33:42+00:00\"\n  }\n}",
+  "parsed_json": {
+    "pass": true,
+    "min_score": 0.1,
+    "received_action": "submit",
+    "google_response": {
+      "success": true,
+      "challenge_ts": "2026-02-13T19:33:37Z",
+      "hostname": "cd.captchaaiplus.com",
+      "score": 0.7,
+      "action": "submit"
+    },
+    "notes": [],
+    "debug": {
+      "hostname": "cd.captchaaiplus.com",
+      "server_time": "2026-02-13T19:33:42+00:00"
+    }
+  }
+}

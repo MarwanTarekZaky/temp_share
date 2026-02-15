@@ -1,0 +1,6 @@
+{
+  "timestamp": "2026-02-13 21:15:43",
+  "score": "\"score\": 0.7,",
+  "token": "Not detected",
+  "full_text": "reCAPTCHA v3 PHP Test\n\nSample Form with reCAPTCAH v3\n\nRun reCAPTCHA v3 test\n{\n  \"pass\": true,\n  \"min_score\": 0.1,\n  \"received_action\": \"submit\",\n  \"google_response\": {\n    \"success\": true,\n    \"challenge_ts\": \"2026-02-13T19:15:14Z\",\n    \"hostname\": \"cd.captchaaiplus.com\",\n    \"score\": 0.7,\n    \"action\": \"submit\"\n  },\n  \"notes\": [],\n  \"debug\": {\n    \"hostname\": \"cd.captchaaiplus.com\",\n    \"server_time\": \"2026-02-13T19:15:29+00:00\"\n  }\n}"
+}
